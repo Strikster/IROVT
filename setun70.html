@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сетунь-70 - История развития отечественной вычислительной техники</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="image/favicon.svg" type="image/x-icon">
+    <style>
+        /* Дополнительные стили для страницы Сетунь-70 */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .spec-row {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .spec-label {
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        
+        .spec-value {
+            color: #0066cc;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .formula-block {
+            background: #f0f4f8;
+            padding: 25px;
+            border-radius: 16px;
+            margin: 20px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        
+        .truth-table {
+            width: auto;
+            min-width: 200px;
+            max-width: 300px;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .truth-table th,
+        .truth-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+        }
+        
+        .truth-table th {
+            background: #0066cc;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .truth-table td:first-child {
+            font-weight: 700;
+            background: #e9ecef;
+        }
+        
+        .mode-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .mode-list li {
+            padding: 10px 0 10px 25px;
+            position: relative;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .mode-list li::before {
+            content: "🔺";
+            position: absolute;
+            left: 0;
+            color: #0066cc;
+        }
+        
+        .command-example {
+            background: #1a1a2e;
+            color: #00ff88;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+        
+        .register-scheme {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .register-bits {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        
+        .register-bit {
+            background: #0066cc;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            min-width: 35px;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .feature-item {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e9ecef 100%);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #0066cc;
+            border-left: 3px solid #0066cc;
+        }
+        
+        /* Специальные стили для таблицы 2.3 */
+        .register-labels {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .label-pa {
+            color: #ffd700;
+            margin-right: 30px;
+        }
+        
+        .label-ph {
+            color: #ffd700;
+        }
+        
+        @media (max-width: 768px) {
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+   <header class="header">
+        <div class="header__container">
+            <nav class="header__nav">
+                <div class="header__logo">
+                    <img src="image/favicon.svg" alt="Логотип" class="logo-img">
+                </div>
+                <ul class="header__list"> 
+                    <li class="header__list-item"><a class="header__list-link" href="index.html">Главная</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="mesm.html">МЭСМ</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="ural1.html">Урал-1</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="m20.html">М-20</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="besm6.html">БЭСМ-6</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="setun70.html" style="background-color: #0066cc; color: white;">Сетунь-70</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="conclusion.html">Заключение</a></li>
+                </ul>
+            </nav>
+        </div>
+   </header>
+
+   <main class="main">
+        <article class="scientific-article">
+            <!-- Заголовок -->
+            <div class="article-header">
+                <h1>Сетунь-70: троичная логика как альтернативная алгебраическая система</h1>
+                <p class="subtitle">Первая в мире ЭВМ с троичной логикой</p>
+            </div>
+
+            <!-- Исторический контекст -->
+            <section class="article-section">
+                <p>Первая в мире троичная ЭВМ <strong>«Сетунь»</strong> была разработана в Вычислительном центре МГУ под руководством <strong>Николая Петровича Брусенцова</strong> и <strong>Сергея Львовича Соболева</strong>. Машина была введена в эксплуатацию в <strong>1958 году</strong>. Опыт эксплуатации «Сетуни» выявил её неоспоримые преимущества: простота архитектуры, надёжность и высокая эффективность при решении технических и арифметических задач среднего уровня.</p>
+                <p>Позже, на основе опыта создания и применения «Сетуни», в <strong>1967 году</strong> началось проектирование и разработка усовершенствованной троичной ЭВМ, которая получила название <strong>«Сетунь-70»</strong>. Главным конструктором оставался Брусенцов, ему помогали такие выдающиеся учёные, как <strong>Е. А. Жоголев, С. П. Маслов и Х. Рамиль Альварес</strong>.</p>
+                <p>В отличие от «Сетуни» 1958 года, «Сетунь-70» создавалась на основе глубокого анализа сильных и слабых сторон предшественницы. <strong>Ключевым изменением стал отказ от традиционной архитектуры в пользу двухстековой</strong>.</p>
+            </section>
+
+            <!-- ПОЛИЗ -->
+            <section class="article-section">
+                <h2>Польская инверсная запись (ПОЛИЗ)</h2>
+                <p>При создании машины учёные, инженеры и математики ориентировались на повышение компактности представления программ и упрощение их трансляции с языка программирования на машинный язык. Поэтому в качестве машинного языка был выбран <strong>ПОЛИЗ</strong>.</p>
+                <p>Польская инверсная запись (ПОЛИЗ) представляет собой способ записи математических выражений, при котором операция следует за своими операндами, а не находится между ними, как в традиционной инфиксной записи.</p>
+                <p><strong>Главное преимущество ПОЛИЗ</strong> — отсутствие необходимости в скобках для указания порядка вычислений. Порядок выполнения операций определяется исключительно их последовательностью в выражении: каждый оператор применяется к двум последним вычисленным значениям, что является естественной основой для стековой организации вычислений.</p>
+                
+                <div class="command-example">
+                    <strong>Пример преобразования в ПОЛИЗ:</strong><br>
+                    Выражение в инфиксной записи: <strong>a + (b * c) – d</strong><br>
+                    Согласно правилу построения ПОЛИЗ, операнды выписываются в порядке их появления в выражении, а знаки операций — после того, как стали известны оба операнда для соответствующей операции. Умножение имеет более высокий приоритет, чем сложение и вычитание, поэтому сначала будут записываться операнды a, b, c, затем умножение, потом знак +, после добавляется операнд d, а после него знак –.<br>
+                    <strong>Результат ПОЛИЗ: a b c * + d –</strong>
+                </div>
+            </section>
+
+            <!-- Троичная система счисления -->
+            <section class="article-section">
+                <h2>Троичная симметричная система счисления</h2>
+                <p>Троичная система счисления основана на том же позиционном принципе кодирования чисел, что и двоичная система, принятая в современных компьютерах, а также ЭВМ того времени. Однако вес i-й позиции в ней равен не 2<sup>i</sup>, а <strong>3<sup>i</sup></strong>. Каждый разряд (трит) может принимать не два, а <strong>три различных значения</strong>.</p>
+                <p>В симметричной троичной системе этими значениями являются:</p>
+                <ul class="methods-list">
+                    <li><strong>+1</strong> (соответствует «+» или просто 1)</li>
+                    <li><strong>0</strong></li>
+                    <li><strong>-1</strong> (соответствует «–» или –1)</li>
+                </ul>
+
+                <!-- Формула для n-тритного числа -->
+                <div class="formula-block">
+                    <math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mi>N</mi>
+                        <mo>=</mo>
+                        <munderover>
+                            <mo>∑</mo>
+                            <mrow>
+                                <mi>i</mi>
+                                <mo>=</mo>
+                                <mn>0</mn>
+                            </mrow>
+                            <mrow>
+                                <mi>n</mi>
+                                <mo>-</mo>
+                                <mn>1</mn>
+                            </mrow>
+                        </munderover>
+                        <msub>
+                            <mi>a</mi>
+                            <mi>i</mi>
+                        </msub>
+                        <msup>
+                            <mn>3</mn>
+                            <mi>i</mi>
+                        </msup>
+                        <mo>=</mo>
+                        <msub>
+                            <mi>a</mi>
+                            <mrow>
+                                <mi>n</mi>
+                                <mo>-</mo>
+                                <mn>1</mn>
+                            </mrow>
+                        </msub>
+                        <msup>
+                            <mn>3</mn>
+                            <mrow>
+                                <mi>n</mi>
+                                <mo>-</mo>
+                                <mn>1</mn>
+                            </mrow>
+                        </msup>
+                        <mo>+</mo>
+                        <msub>
+                            <mi>a</mi>
+                            <mrow>
+                                <mi>n</mi>
+                                <mo>-</mo>
+                                <mn>2</mn>
+                            </mrow>
+                        </msub>
+                        <msup>
+                            <mn>3</mn>
+                            <mrow>
+                                <mi>n</mi>
+                                <mo>-</mo>
+                                <mn>2</mn>
+                            </mrow>
+                        </msup>
+                        <mo>+</mo>
+                        <mo>...</mo>
+                        <mo>+</mo>
+                        <msub>
+                            <mi>a</mi>
+                            <mn>1</mn>
+                        </msub>
+                        <mo>·</mo>
+                        <mn>3</mn>
+                        <mo>+</mo>
+                        <msub>
+                            <mi>a</mi>
+                            <mn>0</mn>
+                        </msub>
+                    </math>
+                    <p style="margin-top: 10px;">где a<sub>i</sub> ∈ {+1, 0, -1} — значение i-го разряда.</p>
+                </div>
+
+                <p>Цифры в троичной симметричной системе целесообразно обозначать их знаками: вместо 1, 0, –1 нужно писать <strong>+, 0, –</strong>.</p>
+
+                <!-- Таблица сложения - сдвинута влево -->
+                <h3>Таблица 2.1. Сложение в троичной системе</h3>
+                <table class="truth-table" style="margin-left: 0; margin-right: auto;">
+                    <thead>
+                        <tr><th></th><th>+</th><th>0</th><th>-</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="background: #e9ecef; font-weight: 700;">+</td><td>±</td><td>+</td><td>0</td></tr>
+                        <tr><td style="background: #e9ecef; font-weight: 700;">0</td><td>+</td><td>0</td><td>-</td></tr>
+                        <tr><td style="background: #e9ecef; font-weight: 700;">-</td><td>0</td><td>-</td><td>±</td></tr>
+                    </tbody>
+                </table>
+
+                <!--Таблица умножения -->
+                <h3>Таблица 2.2. Умножение в троичной системе</h3>
+                <table class="truth-table" style="margin-left: 0; margin-right: auto;">
+                    <thead>
+                        <tr><th>×</th><th>+</th><th>0</th><th>-</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="background: #e9ecef; font-weight: 700;">+</td><td>+</td><td>0</td><td>-</td></tr>
+                        <tr><td style="background: #e9ecef; font-weight: 700;">0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td style="background: #e9ecef; font-weight: 700;">-</td><td>-</td><td>0</td><td>+</td></tr>
+                    </tbody>
+                </table>
+
+                <p>В отличие от двоичной арифметики, троичная симметричная система представляет собой <strong>арифметику чисел со знаком</strong>, где знак числа определяется цифрой старшего из его ненулевых разрядов. Проблема кодирования знака числа, которая в двоичном коде не имеет совершенного решения, в троичном коде попросту отсутствует.</p>
+            </section>
+
+            <!-- Архитектура и операции -->
+            <section class="article-section">
+                <h2>Архитектура и система команд</h2>
+                <p>«Сетунь-70» предполагала программную реализацию большинства необходимых функций. В её архитектуре присутствовало <strong>ПЗУ</strong> для хранения компонентов программного обеспечения, а для их вызова был предусмотрен набор из <strong>27 макроопераций</strong>. Например, в опытном образце «Сетуни-70» макрооперации реализовывали программы операционной системы: запрос на обмен с магнитным барабаном, приостановку выполнения программы до нажатия кнопки на пульте, возврат из подпрограммы. Механизм макроопераций позволял расширять систему команд машины. Предполагалось также, что набор макроопераций можно изменять путём замены ПЗУ, благодаря чему специализация ЭВМ могла адаптироваться под конкретную задачу.</p>
+                
+                <p>В «Сетуни-70» существовало <strong>три типа операций</strong>:</p>
+                <div class="feature-list">
+                    <div class="feature-item">27 основных операций</div>
+                    <div class="feature-item">27 служебных операций</div>
+                    <div class="feature-item">27 макроопераций</div>
+                </div>
+                
+                <p>Основные и служебные операции реализовывались аппаратно. Выполнение макроопераций представляло собой аппаратный переход к головной программной части, которая выбирает нужный адрес подпрограммы в ПЗУ и передаёт на него управление. При таком выполнении макроопераций допускались переходы к подпрограммам, расположенным в оперативной памяти.</p>
+            </section>
+
+            <!-- Режимы работы -->
+            <section class="article-section">
+                <h2>Режимы работы</h2>
+                <p>Машина могла работать в одном из трёх режимов:</p>
+                <ul class="mode-list">
+                    <li><strong>Пользовательский режим</strong> — выполнение основных операций</li>
+                    <li><strong>Режим прерывания</strong> — для обработки особых ситуаций и сигналов от внешних устройств</li>
+                    <li><strong>Режим макрооперации</strong> — выполнение макроопераций</li>
+                </ul>
+                <p>Выполнение основных операций разрешалось в любом режиме, служебных — в режиме макроопераций и прерываний, а макроопераций — только в основном режиме.</p>
+                <p>Режим прерываний был необходим для обработки особых ситуаций, а также для обеспечения прерывания основной программы по сигналу от внешних устройств. Особыми ситуациями могли быть: исчерпание страниц памяти, выполнение операции, запрещённой в конкретном режиме, и т.д. Механизм прерываний использовался для повышения эффективности работы ЭВМ за счёт одновременного функционирования внутренних и периферийных устройств.</p>
+            </section>
+
+            <!-- Регистр указателей стеков - ИСПРАВЛЕНАЯ ТАБЛИЦА 2.3 -->
+            <section class="article-section">
+                <h2>Регистр указателей стеков</h2>
+                <p>В режиме прерываний применялся <strong>системный стек</strong>, размещённый, как и арифметический стек, в одной из страниц оперативной памяти. Указатели на оба стека хранились в десятичном регистре p, состоящем из двух полей:</p>
+
+                <div class="register-scheme">
+                    <div class="scheme-title" style="color: white; margin-bottom: 15px;">Таблица 2.3. Структура десятиразрядного регистра указателей стеков p</div>
+                    
+                    <!-- Строка с обозначениями pa, ph, pa, ph -->
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; font-weight: bold;">
+                        <span style="color: #ffd700; min-width: 40px;">pa</span>
+                        <span style="color: #ffd700; min-width: 60px;">ph</span>
+                        <span style="color: #ffd700; min-width: 40px;">pa</span>
+                        <span style="color: #ffd700; min-width: 60px;">ph</span>
+                    </div>
+                    
+                    <!-- Строка с номерами разрядов 1-10 -->
+                    <div class="register-bits" style="gap: 2px;">
+                        <div class="register-bit" style="background: #28a745; min-width: 35px;">1</div>
+                        <div class="register-bit" style="background: #28a745; min-width: 35px;">2</div>
+                        <div class="register-bit" style="background: #28a745; min-width: 35px;">3</div>
+                        <div class="register-bit" style="background: #28a745; min-width: 35px;">4</div>
+                        <div class="register-bit" style="background: #28a745; min-width: 35px;">5</div>
+                        <div class="register-bit" style="background: #ffc107; color: #1a1a2e; min-width: 35px;">6</div>
+                        <div class="register-bit" style="background: #ffc107; color: #1a1a2e; min-width: 35px;">7</div>
+                        <div class="register-bit" style="background: #ffc107; color: #1a1a2e; min-width: 35px;">8</div>
+                        <div class="register-bit" style="background: #ffc107; color: #1a1a2e; min-width: 35px;">9</div>
+                        <div class="register-bit" style="background: #ffc107; color: #1a1a2e; min-width: 35px;">10</div>
+                    </div>
+                    
+                    <!-- Легенда -->
+                    <div style="margin-top: 20px; font-size: 14px; text-align: center; display: flex; gap: 30px; justify-content: center;">
+                        <div><span style="display: inline-block; width: 20px; height: 20px; background: #28a745; border-radius: 4px;"></span> — ph (номер страницы, содержащей стек)</div>
+                        <div><span style="display: inline-block; width: 20px; height: 20px; background: #ffc107; border-radius: 4px;"></span> — pa (положение вершины стека)</div>
+                    </div>
+                </div>
+
+                <p>Разряды p[1:5] хранили указатель на используемый в данный момент стек. При входе в режим прерывания аппаратно производился обмен значениями полей: p[1:2] ↔ p[6:7] и p[3:5] ↔ p[8:10], а перед выходом из режима прерывания тот же обмен выполнялся программно.</p>
+            </section>
+
+            <!-- Команды -->
+            <section class="article-section">
+                <h2>Система команд</h2>
+                <p>В «Сетуни-70» изначально был предусмотрен механизм сохранения значения программного счётчика, рассчитанный на три состояния: счётчик программы, счётчик адресов возврата, содержащий 26 позиций, что обеспечивало значительную глубину вложенности подпрограмм.</p>
+                <p>Вместо не использовавшихся в программном оснащении системы команд Е=0, Е+1, Е-1 и Т=С были введены <strong>операционные трайты</strong>, позволяющие конструировать команды:</p>
+                
+                <div class="feature-list">
+                    <div class="feature-item"><strong>JSR A</strong> — команда выполнения подпрограммы A</div>
+                    <div class="feature-item"><strong>DOW A</strong> — команда повторения подпрограммы A до тех пор, пока значение в вершине стека не станет равным нулю</div>
+                    <div class="feature-item"><strong>BRT A1 A2 A3</strong> — вызов одной из трёх подпрограмм в зависимости от знака числа, находящегося в вершине арифметического стека</div>
+                    <div class="feature-item"><strong>JMP A</strong> — неструктурированная команда обобщённого перехода на адрес, указанный в двух следующих за операцией полях</div>
+                </div>
+                
+                <p>Таким образом, первоначально принятая постфиксная форма записи программы оказалась нарушенной из-за введения в программе поля как адреса вызываемых подпрограмм.</p>
+            </section>
+
+            <!-- Технические характеристики -->
+            <section class="article-section">
+                <h2>Технические характеристики Сетунь-70</h2>
+                
+                <div class="specs-grid">
+                    <div class="spec-row"><span class="spec-label">Тактовая частота:</span><span class="spec-value">200 кГц</span></div>
+                    <div class="spec-row"><span class="spec-label">Быстродействие:</span><span class="spec-value">5-6 тыс. операций/сек</span></div>
+                    <div class="spec-row"><span class="spec-label">Система команд:</span><span class="spec-value">81 операция (27+27+27)</span></div>
+                    <div class="spec-row"><span class="spec-label">ОЗУ:</span><span class="spec-value">9 страниц по 81 трайту</span></div>
+                    <div class="spec-row"><span class="spec-label">ПЗУ:</span><span class="spec-value">18 страниц</span></div>
+                    <div class="spec-row"><span class="spec-label">Внешняя память:</span><span class="spec-value">Магнитный барабан (972 страницы)</span></div>
+                    <div class="spec-row"><span class="spec-label">Ввод (фотоперфолента):</span><span class="spec-value">800 знаков/сек</span></div>
+                    <div class="spec-row"><span class="spec-label">Вывод (телетайп):</span><span class="spec-value">7 знаков/сек</span></div>
+                    <div class="spec-row"><span class="spec-label">Потребляемая мощность:</span><span class="spec-value">1,5 кВА</span></div>
+                    <div class="spec-row"><span class="spec-label">Требуемая площадь:</span><span class="spec-value">20 м²</span></div>
+                </div>
+            </section>
+
+            <!-- Историческое значение -->
+            <section class="article-section">
+    <h2>Технические итоги и значение машины «Сетунь-70»</h2>
+    
+    <div style="background: linear-gradient(135deg, #2d4a22 0%, #1a3a10 100%); color: white; padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 20px; font-size: 0.85em;">
+        🔺 УНИКАЛЬНЫЙ ЭКСПЕРИМЕНТ — ТРОИЧНАЯ СИММЕТРИЧНАЯ ЛОГИКА
+    </div>
+    
+    <p>«Сетунь-70» занимает <strong>особое место</strong> в истории отечественной вычислительной техники. Это не просто очередная ЭВМ — это <strong>уникальный опыт перехода к троичной симметричной логике</strong> как альтернативной алгебраической системе. В то время как мировое компьютеростроение безоговорочно выбрало двоичную логику, советские инженеры под руководством Н.П. Брусенцова создали машину, доказавшую: троичный подход имеет свои фундаментальные преимущества, особенно в задачах, связанных с представлением знаковых величин.</p>
+    
+    <div style="background: linear-gradient(135deg, #2d4a22 0%, #1a3a10 100%); color: white; padding: 20px; border-radius: 16px; margin: 25px 0; text-align: center;">
+        <div style="font-size: 2em; font-weight: bold;">~360 000</div>
+        <div style="font-size: 1.1em; letter-spacing: 1px;">АРИФМЕТИЧЕСКИХ ОПЕРАЦИЙ В МИНУТУ</div>
+        <div style="margin-top: 10px; font-size: 0.9em; opacity: 0.9;">с вещественными числами — ≈6000 операций в секунду</div>
+    </div>
+    
+    <p>Для контекста: быстродействие «Сетуни-70» (около <strong>6000 операций в секунду</strong> с плавающей запятой) было сопоставимо с машинами второго поколения, но главное преимущество заключалось не в чистой скорости, а в элегантности и экономичности троичной архитектуры.</p>
+    
+    <h3 style="margin-top: 30px;">Уникальные архитектурные решения «Сетуни-70»</h3>
+    
+    <ol style="margin: 20px 0; padding-left: 20px; line-height: 1.8;">
+        <li><strong>Троичная симметричная система счисления.</strong> В отличие от двоичной системы, где используются цифры 0 и 1, «Сетунь-70» оперировала цифрами <strong>-1, 0, +1</strong> (в литературе их часто обозначают как <strong>T, 0, 1</strong> или <strong>-1, 0, +1</strong>). Главное следствие этого выбора — <strong>знак числа определяется автоматически</strong>. Отпадает необходимость в отдельных знаковых разрядах, прямых, обратных и дополнительных кодах. Троичная запись числа изначально несёт информацию о его знаке.</li>
+        
+        <li><strong>Единицы измерения троичных данных: триты и трайты.</strong>
+            <ul style="margin: 10px 0 10px 20px;">
+                <li><strong>Трит</strong> — один троичный разряд (аналог бита в двоичной системе). Один трит несёт log₂3 ≈ 1,585 бита информации.</li>
+                <li><strong>Трайт</strong> — шесть тритов (аналог байта). Один трайт позволяет закодировать <strong>3⁶ = 729 различных состояний</strong>: 364 положительных числа, 364 отрицательных и число 0. Для сравнения, один двоичный байт (8 бит) даёт только 256 комбинаций. Трайт оказался <strong>почти в три раза информативнее байта</strong> при той же «длине» кода.</li>
+            </ul>
+        </li>
+        
+        <li><strong>Естественное представление отрицательных чисел.</strong> Благодаря выбору симметричной системы, знак числа <strong>присутствует в самом алфавите</strong>. Правило предельно простое: если ведущий (старший) ненулевой трит отрицателен, то и всё число является отрицательным. <strong>Изменение знака числа</strong> выполняется элементарно — <strong>инвертированием каждого трита</strong> (замена +1 на -1 и наоборот, 0 остаётся 0). Никаких операций с дополнительными кодами, никаких проверок переполнения — чистая симметрия.</li>
+        
+        <li><strong>Естественное округление.</strong> В троичной симметричной системе <strong>округление происходит простым отбрасыванием младших разрядов</strong>. Благодаря симметрии алфавита, такое усечение даёт наилучшее приближение исходного числа при заданном количестве оставшихся разрядов. Это свойство существенно упрощает реализация арифметики с плавающей запятой и повышает точность вычислений.</li>
+        
+        <li><strong>ПОЛИЗ и стековая архитектура.</strong> «Сетунь-70» совершила революцию в организации вычислений, отказавшись от привычной системы команд с явным указанием адресов операндов. Вместо этого использовалась <strong>польская инверсная запись (ПОЛИЗ)</strong> — последовательность операндов и операций, где порядок действий определяется не адресами, а <strong>стеком</strong>. Это предвосхитило архитектуру многих языков высокого уровня и поздних RISC-процессоров.</li>
+        
+        <li><strong>Два стека и аппаратная поддержка подпрограмм.</strong> В машине были реализованы <strong>два независимых стека</strong>:
+            <ul style="margin: 10px 0 10px 20px;">
+                <li><strong>Арифметический стек</strong> — для операндов и результатов вычислений.</li>
+                <li><strong>Системный стек (стек возвратов)</strong> — для хранения адресов возврата из подпрограмм.</li>
+            </ul>
+            Такая организация обеспечивала <strong>аппаратную поддержку вложенных вызовов подпрограмм</strong> любой глубины — механизм, который в двоичных машинах того времени требовал сложного программного обеспечения.
+        </li>
+        
+        <li><strong>81 операция: три уровня команд.</strong> Система команд «Сетуни-70» была организована по принципу <strong>троичной симметрии</strong>:
+            <ul style="margin: 10px 0 10px 20px;">
+                <li><strong>27 основных операций</strong> — базовые арифметические и логические действия.</li>
+                <li><strong>27 служебных операций</strong> — управление вводом-выводом, работой стеков и системными функциями.</li>
+                <li><strong>27 макроопераций</strong> — сложные операции, реализованные аппаратно (например, тригонометрические и трансцендентные функции).</li>
+            </ul>
+            Каждая группа из 27 команд соответствовала полному набору троичных кодов, что демонстрировало внутреннюю гармонию архитектуры.
+        </li>
+    </ol>
+    
+    <div style="background: #f0f4f8; padding: 20px; border-radius: 16px; margin: 25px 0; border-left: 5px solid #2d6a4f;">
+        <strong>🔬 Почему троичная система не стала мейнстримом?</strong>
+        <p style="margin-top: 10px;">Технически троичная логика оказалась сложнее в реализации на полупроводниковой элементной базе. Двоичный транзистор работает в ключевом режиме («открыт/закрыт»), тогда как для троичной логики потребовались бы элементы с тремя устойчивыми состояниями — технически более сложные и дорогие. В эпоху, когда победу в индустрии одержала <strong>стандартизация</strong>, а не математическая элегантность, двоичная система выиграла благодаря простоте аппаратной реализации. Однако «Сетунь-70» осталась <strong>блестящим доказательством существования альтернативного пути</strong> — пути, который мог бы стать магистральным, если бы история повернулась иначе.</p>
+    </div>
+    
+    <p><strong>Историческое значение «Сетуни-70»:</strong> Эта машина стала <strong>самым масштабным и успешным экспериментом в области троичных вычислений</strong> за всю историю компьютерной техники. Ни в СССР, ни в мире больше не создавалось серийных ЭВМ на троичной логике такого уровня. «Сетунь-70» доказала, что троичная симметричная система обладает фундаментальными преимуществами для представления знаковых величин и выполнения арифметики с округлением. Даже будучи «исторической развилкой», по которой не пошло мировое компьютеростроение, эта машина остаётся <strong>предметом гордости отечественной инженерной мысли</strong> — примером смелого, нетривиального и математически безупречного подхода к проектированию вычислительных машин.</p>
+    
+</section>
+        </article>
+   </main>
+</body>
+</html>

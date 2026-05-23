@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БЭСМ-6 - История развития отечественной вычислительной техники</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="image/favicon.svg" type="image/x-icon">
+    <style>
+        /* Дополнительные стили для страницы БЭСМ-6 */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .spec-row {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .spec-label {
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        
+        .spec-value {
+            color: #0066cc;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .command-scheme {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        .bits-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        
+        .bit-group {
+            background: #0066cc;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            min-width: 60px;
+        }
+        
+        .bit-label {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #ccc;
+        }
+        
+        .formula-block {
+            background: #f0f4f8;
+            padding: 25px;
+            border-radius: 16px;
+            margin: 20px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .timeline-item {
+            flex: 1;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            border-top: 4px solid #0066cc;
+        }
+        
+        .timeline-year {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        .scheme-container {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            margin: 25px 0;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .scheme-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+        
+        .device-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .device-item {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e9ecef 100%);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #0066cc;
+            border-left: 3px solid #0066cc;
+        }
+        
+        .feature-block {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+            border-left: 5px solid #0066cc;
+        }
+        
+        @media (max-width: 768px) {
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+   <header class="header">
+        <div class="header__container">
+            <nav class="header__nav">
+                <div class="header__logo">
+                    <img src="image/favicon.svg" alt="Логотип" class="logo-img">
+                </div>
+                <ul class="header__list"> 
+                    <li class="header__list-item"><a class="header__list-link" href="index.html">Главная</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="mesm.html">МЭСМ</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="ural1.html">Урал-1</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="m20.html">М-20</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="besm6.html" style="background-color: #0066cc; color: white;">БЭСМ-6</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="setun70.html">Сетунь-70</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="conclusion.html">Заключение</a></li>
+                </ul>
+            </nav>
+        </div>
+   </header>
+
+   <main class="main">
+        <article class="scientific-article">
+            <!-- Заголовок -->
+            <div class="article-header">
+                <h1>БЭСМ-6: суперкомпьютер мирового уровня</h1>
+                <p class="subtitle">Первая отечественная ЭВМ второго поколения</p>
+            </div>
+
+            <!-- Исторический контекст -->
+            <section class="article-section">
+                <p>К середине 1960-х годов в СССР сформировался устойчивый запрос на вычислительные системы, способные обеспечивать решение задач принципиально более высокого уровня сложности. Это было обусловлено развитием таких направлений, как ядерная физика, космическая программа, аэродинамика и системы противоракетной обороны, для которых вычислительных ресурсов ЭВМ первого поколения, включая М-20 и БЭСМ-2, уже было недостаточно.</p>
+                <p>К этому моменту возможности ламповой элементной базы практически оказались исчерпанными. Вычислительные машины первого поколения характеризовались высоким энергопотреблением, значительными габаритами, необходимостью использования различных систем охлаждения и сравнительно низкой эксплуатационной надёжностью. Кроме всего сказанного, физические ограничения ламповой технологии препятствовали дальнейшему существенному росту быстродействия машин.</p>
+                <p>В этих условиях в начале 1960-х годов в отечественной промышленности начался переход к <strong>полупроводниковой элементной базе</strong>. Разработка новой Большой электронно-счётной машины модели 6 (БЭСМ-6) была поручена Институту точной механики и вычислительной техники АН СССР. Главным конструктором проекта выступил академик <strong>Сергей Алексеевич Лебедев</strong>. Созданная в 1965-1967 годах на базе архитектуры БЭСМ-4, машина стала настоящим прорывом в области высокопроизводительных вычислений.</p>
+                <p>Это была <strong>первая отечественная ЭВМ второго поколения</strong>, предназначенная для масштабных научных и экономических задач, непосильных для вычислительных мощностей других машин того времени.</p>
+                <p>В разработке машины участвовала команда выдающихся инженеров и учёных. Заместителями главного конструктора стали <strong>Л. Н. Королёв, В. А. Мельников, Л. А. Теплицкий и В. С. Петров</strong>.</p>
+            </section>
+
+            <!-- Хронология создания -->
+            <section class="article-section">
+                <h2>Хронология создания БЭСМ-6</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1964 год</div>
+                        <p>Собран первый макетный образец. Модель использовала медленные транзисторы и имела очень ограниченную память. Позволила провести отладку оборудования и подтвердить правильность основных архитектурных решений.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1966 год</div>
+                        <p>Отлажен опытный образец на современных транзисторах и диодах, работающий на проектной частоте синхронизации.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Май 1967 года</div>
+                        <p>Завершены государственные испытания БЭСМ-6, и машина была принята в эксплуатацию.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Представление слова памяти -->
+            <section class="article-section">
+                <h2>Представление информации в БЭСМ-6</h2>
+                <p>В БЭСМ-6 каждое слово памяти состояло из <strong>48 разрядов</strong> и могло представлять как набор равноправных двоичных цифр, так и двоичное число с плавающей запятой. Во втором случае разряды слова распределялись следующим образом:</p>
+
+                <!-- Схема 2.3 -->
+                <div class="command-scheme">
+                    <div class="scheme-title" style="color: white; margin-bottom: 15px;">Схема 2.3. Представление слова памяти в БЭСМ-6</div>
+                    <div class="bits-row">
+                        <div class="bit-group">Зн.п.<br><span class="bit-label">48 разряд</span></div>
+                        <div class="bit-group">P<br><span class="bit-label">47-42 разряды</span></div>
+                        <div class="bit-group">Зн.М<br><span class="bit-label">41 разряд</span></div>
+                        <div class="bit-group">M<br><span class="bit-label">40-1 разряды</span></div>
+                    </div>
+                </div>
+
+                <p>Разряды нумеровались справа налево с 1-го по 48-ой. Мантисса отрицательного числа (М) записывалась в <strong>дополнительном коде</strong>, при этом порядок числа (Р) выносился в дополнительном коде со знаковым разрядом «0» для отрицательного порядка с прямым кодом и «1» знакового разряда для положительного. Знак мантиссы был представлен обычным способом: «1» для «−» и «0» для «+». Диапазон чисел был от <strong>2<sup>-64</sup> до 2<sup>63</sup></strong>. Машинным нулём являлся нулевой код во всех разрядах числа.</p>
+            </section>
+
+            <!-- Система команд -->
+            <section class="article-section">
+                <h2>Система команд БЭСМ-6</h2>
+                <p>В БЭСМ-6 использовались <strong>одноадресные 24-разрядные команды</strong> двух типов:</p>
+                <ul class="methods-list">
+                    <li><strong>Короткий 12-разрядный адрес (КА)</strong></li>
+                    <li><strong>Полный 15-разрядный адрес (ПА)</strong></li>
+                </ul>
+                <p>Полный адрес позволял адресовать всю оперативную память, в то время как малый — только четыре первых и четыре последних листа этой памяти.</p>
+
+                <!-- Схема 2.4 -->
+                <div class="command-scheme">
+                    <div class="scheme-title" style="color: white; margin-bottom: 15px;">Схема 2.4. 24-разрядная команда с коротким адресом (КА)</div>
+                    <div class="bits-row">
+                        <div class="bit-group">i<br><span class="bit-label">24-21 разряды</span></div>
+                        <div class="bit-group">0<br><span class="bit-label">20 разряд</span></div>
+                        <div class="bit-group">±<br><span class="bit-label">19 разряд</span></div>
+                        <div class="bit-group">КОП1<br><span class="bit-label">18-13 разряды</span></div>
+                        <div class="bit-group">КА<br><span class="bit-label">12-1 разряды</span></div>
+                    </div>
+                </div>
+
+                <!-- Схема 2.5 -->
+                <div class="command-scheme">
+                    <div class="scheme-title" style="color: white; margin-bottom: 15px;">Схема 2.5. 24-разрядная команда с полным адресом (ПА)</div>
+                    <div class="bits-row">
+                        <div class="bit-group">i<br><span class="bit-label">24-21 разряды</span></div>
+                        <div class="bit-group">1<br><span class="bit-label">20 разряд</span></div>
+                        <div class="bit-group">КОП2<br><span class="bit-label">19-16 разряды</span></div>
+                        <div class="bit-group">ПА<br><span class="bit-label">15-1 разряды</span></div>
+                    </div>
+                </div>
+
+                <p>Где:</p>
+                <ul class="methods-list">
+                    <li><strong>i</strong> – номер используемого индексного регистра</li>
+                    <li><strong>КА</strong> – короткий адрес</li>
+                    <li><strong>ПА</strong> – полный адрес</li>
+                    <li><strong>КОП1</strong> – код операции первого типа</li>
+                    <li><strong>КОП2</strong> – код операции второго типа</li>
+                    <li><strong>20-й разряд</strong> определяет тип команды</li>
+                    <li><strong>19-й разряд</strong> в рамках первого типа определяет способ формирования адреса</li>
+                </ul>
+            </section>
+
+            <!-- Основные параметры -->
+            <section class="article-section">
+                <h2>Основные параметры БЭСМ-6</h2>
+                
+                <div class="specs-grid">
+                    <div class="spec-row"><span class="spec-label">Арифметическое устройство:</span><span class="spec-value">Универсальное, параллельного типа</span></div>
+                    <div class="spec-row"><span class="spec-label">Умножение (с плав. запятой):</span><span class="spec-value">1,9 мксек</span></div>
+                    <div class="spec-row"><span class="spec-label">Сложение (с плав. запятой):</span><span class="spec-value">1,1 мксек</span></div>
+                    <div class="spec-row"><span class="spec-label">Деление:</span><span class="spec-value">5 мксек</span></div>
+                    <div class="spec-row"><span class="spec-label">Прочие операции:</span><span class="spec-value">≈0,5 мксек</span></div>
+                    <div class="spec-row"><span class="spec-label">Быстродействие:</span><span class="spec-value">≈1 млн операций/сек</span></div>
+                    <div class="spec-row"><span class="spec-label">Система команд:</span><span class="spec-value">Одноадресная</span></div>
+                    <div class="spec-row"><span class="spec-label">Количество команд:</span><span class="spec-value">50 основных + макрокоманды</span></div>
+                    <div class="spec-row"><span class="spec-label">Индекс-регистры:</span><span class="spec-value">15 быстродействующих</span></div>
+                    <div class="spec-row"><span class="spec-label">ОЗУ:</span><span class="spec-value">6 блоков, 64-128 Кб (до 32 768 слов)</span></div>
+                </div>
+            </section>
+
+            <!-- Внешние запоминающие устройства -->
+            <section class="article-section">
+                <h2>Состав внешних запоминающих устройств БЭСМ-6</h2>
+                
+                <div class="device-list">
+                    <div class="device-item">Магнитные барабаны: общая ёмкость 256 Кб (8 блоков по 32 Кб слов)</div>
+                    <div class="device-item">Магнитные диски: общая память 4096 слов (4-16 накопителей по 1024 Кб)</div>
+                    <div class="device-item">Магнитные ленты (ЕС): 8 млн. слов (8 блоков)</div>
+                    <div class="device-item">Магнитные ленты (НМЛ БЭСМ-6): 4 млн. слов (4-16 блоков)</div>
+                </div>
+                
+                <div class="tech-detail">
+                    <p><strong>Важно:</strong> Обмен массивами мог вестись одновременно с 2 магнитными барабанами, 2 магнитными дисками и 2 магнитными лентами.</p>
+                </div>
+            </section>
+
+            <!-- Кэш-память и конвейер команд -->
+            <section class="article-section">
+                <h2>Кэш-память и конвейер команд</h2>
+                <p>Одними из самых важных нововведений в БЭСМ-6 стали <strong>кэш-память</strong> и <strong>конвейер команд</strong>. Для понимания технологии рассмотрим блок-схему арифметического устройства БЭСМ-6 (рис. 2.1).</p>
+
+                <div class="scheme-container">
+                    <div class="scheme-title">Рисунок 2.1. Блок-схема арифметического устройства БЭСМ-6</div>
+                    <img src="image/pic2.png" alt="Блок-схема арифметического устройства БЭСМ-6" class="scheme-image" onerror="this.src='https://via.placeholder.com/800x400?text=Блок-схема+БЭСМ-6'">
+                </div>
+
+                <div class="feature-block">
+                    <h3 style="color: #0066cc;">Буфер арифметических команд (БАК)</h3>
+                    <p>Был предназначен для сокращения времени ожидания отдельных устройств машины при их совместной работе, что давало увеличение эффективности использования устройства. АУ получал команды из устройства управления, а операнды из блока регистров управления связью (БРУС). Чтобы все части арифметического устройства использовались с максимальной эффективностью и тратили минимальное количество времени, был необходим буфер. Этой цели и послужил БАК.</p>
+                    <p>При подготовке операций её адресная часть передавалась из БАК в БРУС для выборки регистра. В адресную часть команды, которая посылается в БАК, УУ заносит вместо исполнительного адреса признак, что операнд должен быть взят с буфера регистра чисел (БРЧ). Так БАК позволяет накопить не только команды, но и операнды.</p>
+                </div>
+
+                <div class="feature-block">
+                    <h3 style="color: #0066cc;">Арифметическое устройство мантиссы (АУМ)</h3>
+                    <p>Было предназначено для выполнения операций над частью операнда, соответствующей мантиссе числа.</p>
+                </div>
+
+                <div class="feature-block">
+                    <h3 style="color: #0066cc;">Арифметическое устройство порядка (АУП)</h3>
+                    <p>Необходимо для выполнения операций с частью операнда, соответствующей порядку числа.</p>
+                </div>
+
+                <div class="feature-block">
+                    <h3 style="color: #0066cc;">Устройство управления арифметического устройства (УУАУ)</h3>
+                    <p>Было введено для выборки временных сигналов, управления ходом операций и работой некоторых элементов АУ.</p>
+                </div>
+
+                <div class="feature-block">
+                    <h3 style="color: #0066cc;">Устройство контроля арифметического устройства (УКАУ)</h3>
+                    <p>Необходимо для контроля правильной передачи кодов в АУ с другими устройствами БЭСМ-6 при обмене сигналами.</p>
+                </div>
+            </section>
+
+            <!-- Виртуальная память -->
+            <section class="article-section">
+                <h2>Виртуальная память и постраничная организация</h2>
+                <p>Ещё одной ключевой особенностью БЭСМ-6 стало <strong>чёткое разделение физической и виртуальной памяти с постраничной организацией</strong>.</p>
+                <p>Виртуальный адрес в машине был <strong>15-разрядным</strong>, где при делении на 2 логические части выделялись:</p>
+                <ul class="methods-list">
+                    <li><strong>5 старших разрядов</strong> — определяли номер виртуальной страницы</li>
+                    <li><strong>10 младших разрядов</strong> — номер конкретного слова внутри этой страницы</li>
+                </ul>
+                <p>Преобразование виртуального адреса в физический выполнялось с помощью специального высокоскоростного блока — <strong>таблицы приписки</strong>. Данная таблица хранила соответствие между номерами виртуальных и физических страниц. Процесс трансляции был максимально эффективным и выполнялся <strong>автоматически на каждом такте работы процессора</strong>. Физический адрес формировался путём объединения.</p>
+            </section>
+
+            <!-- Историческое значение -->
+           <section class="article-section">
+    <h2>Технические итоги и значение машины БЭСМ-6</h2>
+    
+    <p>БЭСМ-6 стала не просто очередной ЭВМ в линейке отечественных разработок — она ознаменовала <strong>кардинальный переход на полупроводниковую элементную базу</strong> и по праву считается <strong>первым советским суперкомпьютером мирового уровня</strong>. По своей архитектурной сложности и реальной производительности эта машина вплотную приблизилась к лучшим американским аналогам того времени, а по некоторым параметрам (надёжность, продолжительность бесперебойной работы) даже превзошла их.</p>
+    
+    <div style="background: linear-gradient(135deg, #1a3a5c 0%, #0d2b45 100%); color: white; padding: 20px; border-radius: 16px; margin: 25px 0; text-align: center;">
+        <div style="font-size: 2.5em; font-weight: bold;">~1 000 000</div>
+        <div style="font-size: 1.1em; letter-spacing: 1px;">ОПЕРАЦИЙ В СЕКУНДУ</div>
+        <div style="margin-top: 10px; font-size: 0.9em; opacity: 0.9;">полупроводниковая элементная база</div>
+    </div>
+    
+    <p>Для сравнения: быстродействие БЭСМ-6 (около <strong>1 миллиона операций в секунду</strong>) более чем в 50 раз превосходило показатели ламповой М-20 и в 3–5 раз — большинство зарубежных полупроводниковых ЭВМ первого поколения. Однако главным достижением машины стала даже не чистая скорость, а комплекс архитектурных новаций, определивших развитие мирового суперкомпьютеростроения на десятилетия вперёд.</p>
+    
+    <h3 style="margin-top: 30px;">Уникальные архитектурные нововведения БЭСМ-6</h3>
+    
+    <ol style="margin: 20px 0; padding-left: 20px; line-height: 1.8;">
+        <li><strong>Магистральный метод организации управления.</strong> БЭСМ-6 реализовала <strong>конвейерную обработку команд</strong> с глубиной конвейера в <strong>14 этапов</strong>. Такой подход обеспечивал высокий уровень внутреннего параллелизма при обработке командного потока и перемещении данных, позволяя эффективно загружать все исполнительные устройства машины даже на сложных вычислительных алгоритмах.</li>
+        
+        <li><strong>Ассоциативная память (кэш первого уровня).</strong> Впервые в отечественной практике был осуществлён принцип использования <strong>ассоциативной памяти на сверхбыстродействующих регистрах со встроенной логикой управления</strong>. Фактически, это был прообраз современной кэш-памяти, который позволял хранить наиболее часто используемые данные и команды непосредственно у процессора, минимизируя обращения к основной оперативной памяти.</li>
+        
+        <li><strong>Расслоение оперативной памяти.</strong> Механизм <strong>«расслоения»</strong> (интерливинга) позволял осуществлять одновременное обращение к разным блокам памяти со стороны нескольких устройств машины. Если в обычной ЭВМ процессор простаивал в ожидании выборки данных, то в БЭСМ-6 за счёт расслоения удавалось совмещать во времени до 4–8 обращений к разным банкам ОЗУ, что критически повышало реальную производительность.</li>
+        
+        <li><strong>Индексные регистры для базирования адресов.</strong> Применение индексных регистров позволило реализовать <strong>позиционно-независимые программы</strong> и <strong>вложенные процедуры</strong>. Это означало, что программный код мог загружаться в любой участок памяти и корректно работать без перекомпиляции — фундаментальное свойство, без которого немыслимы современные операционные системы.</li>
+        
+        <li><strong>Страничная виртуальная память и защита данных.</strong> БЭСМ-6 получила аппаратный механизм <strong>страничной виртуальной памяти</strong> и созданные на его базе средства защиты данных и кодов. Это позволяло динамически перераспределять оперативную память прямо в ходе вычислительного процесса, а также изолировать задачи друг от друга — ни одна программа не могла случайно или злонамеренно повредить данные другой. Для преобразования виртуального адреса в физический был реализован специальный аппаратный блок, работавший параллельно с основными вычислительными устройствами.</li>
+        
+        <li><strong>Разветвлённая система прерываний и мониторинга.</strong> В БЭСМ-6 была создана развитая система прерываний, отслеживавшая состояние как внешних, так и внутренних устройств. Система осуществляла постоянный контроль обмена между оперативной памятью и центральным процессором, а также между ОЗУ и внешней памятью. Это обеспечивало эффективную диагностику работы аппаратного обеспечения и позволяло машине корректно обрабатывать аварийные ситуации без полной остановки вычислений.</li>
+    </ol>
+    
+    <div style="background: #f0f4f8; padding: 20px; border-radius: 16px; margin: 25px 0; border-left: 5px solid #ff6b35;">
+        <strong>📊 Статистика долголетия:</strong>
+        <ul style="margin: 10px 0 0 20px; line-height: 1.8;">
+            <li>БЭСМ-6 работала без остановок <strong>20 лет</strong></li>
+            <li>Выпускалась серийно до <strong>1986 года</strong></li>
+            <li>Всего произведено <strong>355 машин</strong> (уникальный для СССР тираж суперкомпьютеров)</li>
+            <li>По реальной производительности <strong>не уступала американским аналогам</strong> того поколения (CDC 6600, IBM System/360)</li>
+        </ul>
+    </div>
+    
+    
+</section>
+        </article>
+   </main>
+</body>
+</html>
